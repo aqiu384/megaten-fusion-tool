@@ -40,6 +40,7 @@ function createCompConfig(): CompendiumConfigSet {
   const races = [];
   const skillDatas = [];
   const compConfigs: { [game: string]: CompendiumConfig } = {};
+  const NOFS_DEMON_DATA_JSON = {};
 
   for(const race of COMP_CONFIG_JSON['races']) {
     races.push(race);
@@ -65,6 +66,16 @@ function createCompConfig(): CompendiumConfigSet {
   for (const demons of [VAN_DEMON_DATA_JSON, FES_DEMON_DATA_JSON, ANS_DEMON_DATA_JSON, P3P_DEMON_DATA_JSON]) {
     for (const demon of Object.values(demons)) {
       demon['code'] = 1;
+    }
+  }
+
+  for (const demons of [VAN_DEMON_DATA_JSON, FES_DEMON_DATA_JSON]) {
+    for (const [dname, demon] of Object.entries(demons)) {
+      if (Object.values(demon.skills).includes(3883)) {
+        const nofsDemon = Object.assign({}, demon);
+        nofsDemon.skills = Object.fromEntries(Object.entries(nofsDemon.skills).filter(([k, v]) => v !== 3883));
+        NOFS_DEMON_DATA_JSON[dname] = nofsDemon;
+      }
     }
   }
 
@@ -140,7 +151,7 @@ function createCompConfig(): CompendiumConfigSet {
 
   compConfigs.p3a.appTitle = 'Persona 3 FES: The Answer';
   compConfigs.p3a.settingsKey = 'p3a-fusion-tool-settings';
-  compConfigs.p3a.demonData = [VAN_DEMON_DATA_JSON, FES_DEMON_DATA_JSON, ANS_DEMON_DATA_JSON, ANS_PARTY_DATA_JSON];
+  compConfigs.p3a.demonData = [VAN_DEMON_DATA_JSON, FES_DEMON_DATA_JSON, NOFS_DEMON_DATA_JSON, ANS_DEMON_DATA_JSON, ANS_PARTY_DATA_JSON];
   compConfigs.p3a.skillData = skillDatas.slice(0, 3);
   compConfigs.p3a.enemyData = [ANS_ENEMY_DATA_JSON];
   compConfigs.p3a.specialRecipes = PAIR_SPECIAL_RECIPES_JSON;
@@ -152,7 +163,7 @@ function createCompConfig(): CompendiumConfigSet {
 
   compConfigs.p3p.appTitle = 'Persona 3 Portable';
   compConfigs.p3p.settingsKey = 'p3p-fusion-tool-settings';
-  compConfigs.p3p.demonData = [VAN_DEMON_DATA_JSON, FES_DEMON_DATA_JSON, P3P_DEMON_DATA_JSON, VAN_PARTY_DATA_JSON, P3P_PARTY_DATA_JSON];
+  compConfigs.p3p.demonData = [VAN_DEMON_DATA_JSON, FES_DEMON_DATA_JSON, NOFS_DEMON_DATA_JSON, P3P_DEMON_DATA_JSON, VAN_PARTY_DATA_JSON, P3P_PARTY_DATA_JSON];
   compConfigs.p3p.skillData = [skillDatas[0], skillDatas[1], skillDatas[3]];
   compConfigs.p3p.hasSkillCards = true;
 

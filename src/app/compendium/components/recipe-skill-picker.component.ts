@@ -40,7 +40,8 @@ export class SkillLookupMaker {
     public compendium: Compendium,
     public inheritElems: string[],
     public skillElems: string[],
-    public includeUnique: boolean
+    public includeUnique: boolean,
+    public includeTransfer: boolean
   ) {
     this.learnedBy = { '-': [BLANK_DEMON] };
     this.elemTyped = { '-': [BLANK_SKILL] };
@@ -53,7 +54,7 @@ export class SkillLookupMaker {
     }
 
     for (const skill of this.compendium.allSkills.filter(s =>
-      (this.includeUnique || s.rank < 50) && this.learnedBy[s.name])
+      (this.includeUnique || s.rank < 50) && (this.learnedBy[s.name] || (includeTransfer && s.transfer?.length > 0)))
     ) {
       if (!this.elemTyped[skill.inherit]) { this.elemTyped[skill.inherit] = []; }
       this.elemTyped[skill.inherit].push(skill);

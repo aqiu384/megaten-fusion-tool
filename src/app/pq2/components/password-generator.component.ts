@@ -162,7 +162,7 @@ export class PasswordGeneratorComponent {
     return demons;
   });
 
-  skillLookupMaker$ = computed(() => new SkillLookupMaker(this.compendium$(), [], this.compConfig$().skillElems, true));
+  skillLookupMaker$ = computed(() => new SkillLookupMaker(this.compendium$(), [], this.compConfig$().skillElems, true, false));
   demon$ = computed(() => this.compendium$().getDemon(this.form.demon().value()));
   skillIs$ = computed(() => this.skillLookupMaker$().getInheritSkills(this.demon$(), this.demon$()));
   currPrice$ = computed(() => this.compConfig$().computePrice(this.demon$(), this.decodedDemon$()));

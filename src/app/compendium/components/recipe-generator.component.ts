@@ -243,7 +243,7 @@ export class RecipeGeneratorComponent {
   demonL$ = computed(() => this.compendium$().getDemon(this.form.demonL().value()) ?? BLANK_DEMON);
   demonR$ = computed(() => this.compendium$().getDemon(this.form.demonR().value()) ?? BLANK_DEMON);
   skillLookupMaker$ = computed(() => new SkillLookupMaker(
-    this.compendium$(), this.recipeConfig$().inheritElems, this.recipeConfig$().skillElems, false
+    this.compendium$(), this.recipeConfig$().inheritElems, this.recipeConfig$().skillElems, false, false
   ));
 
   skillTs$ = computed(() => this.skillLookupMaker$().getInheritSkills(this.demonT$(), this.demonT$()));
