@@ -83,7 +83,7 @@ import {
           <th style="width: 30em;">{{ skillMsgs.Effect | translateComp:lang }}</th>
           <th style="width: 5em;">{{ skillMsgs.Target | translateComp:lang }}</th>
         </tr>
-        @for (skillPicker of form.skills; track $index) {
+        @for (skillPicker of form.skills; track skillPicker) {
           <tr>
             <app-recipe-skill-picker
               [skillPickForm]="skillPicker"

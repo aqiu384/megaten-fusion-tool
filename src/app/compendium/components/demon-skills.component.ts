@@ -27,7 +27,7 @@ import Translations from '../data/translations.json';
         </tr>
       </thead>
       <tbody>
-        @for (data of skills; track $index) {
+        @for (data of skills; track data) {
           <tr class="app-smt-skill-list-row"
             [hasTarget]="hasTarget"
             [hasRank]="hasRank"

@@ -49,7 +49,7 @@ import { TranslateElementLabelPipe } from '../../compendium/pipes';
             <tr><th>Elem</th><th>Name</th><th>Effect</th><th>Target</th><th>Input</th></tr>
           </thead>
           <tbody>
-            @for (data of comboSkills; track $index) {
+            @for (data of comboSkills; track data) {
               <tr>
                 <td><div [title]="data.skill.element | translateElementLabel:lang" class="element-icon {{ data.skill.element }}">{{ data.skill.element }}</div></td>
                 <td>{{ data.skill.name }}</td>
@@ -78,7 +78,7 @@ import { TranslateElementLabelPipe } from '../../compendium/pipes';
           <table class="entry-table">
             <tr><th colspan=4 class="title">Special Fusion Ingredients for {{ name }}</th></tr>
             <tr><th>Price</th><th>Race</th><th>Lvl</th><th>Name</th></tr>
-            @for (row of rows; track $index) {
+            @for (row of rows; track row) {
               <tr>
                 <td>{{ row.price }}</td>
                 <td>{{ row.race1 }}</td>

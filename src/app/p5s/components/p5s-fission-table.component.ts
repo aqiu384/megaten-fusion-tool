@@ -24,7 +24,7 @@ import { CommonModule } from '@angular/common';
         <th>Names</th><th>Lvl</th>
         <th>Names</th><th>Lvl</th>
       </tr>
-      @for (row of multiFissionTrios; track $index) {
+      @for (row of multiFissionTrios; track row) {
         <tr>
           <td>{{ compendium.inGameCurrencySymbol + (row.price | number:'1.0-0') }}</td>
           <td>

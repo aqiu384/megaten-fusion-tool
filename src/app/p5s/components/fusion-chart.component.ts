@@ -9,7 +9,7 @@ import { CompendiumConfig } from '../models';
     <table class="entry-table">
       <tbody>
         <tr><th class="title" colspan="2">{{ normTitle }}</th></tr>
-        @for (row of table; track $index) {
+        @for (row of table; track row) {
           <tr>
             <th>{{ row.result }}</th>
             <td>{{ row.recipes }}</td>

@@ -65,7 +65,7 @@ import Translations from '../../compendium/data/translations.json';
           </tr>
         </thead>
         <tbody>
-          @for (data of skillLvls; track $index) {
+          @for (data of skillLvls; track data) {
             <tr [ngClass]="{ unique: data.skill.rank > 90 }">
               <td><div [title]="data.skill.element | translateElementLabel:lang" class="element-icon {{ data.skill.element }}">{{ data.skill.element }}</div></td>
               <td>{{ data.skill.name }} {{ data.lvl > 0 ? '+' + data.lvl : data.lvl || '' }}</td>

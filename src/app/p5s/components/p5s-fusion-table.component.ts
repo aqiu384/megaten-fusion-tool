@@ -25,7 +25,7 @@ import { RouterModule } from '@angular/router';
         <th>Names</th><th>Lvl</th>
         <th>Names</th><th>Lvl</th>
       </tr>
-      @for (row of multiFusionTrios; track $index) {
+      @for (row of multiFusionTrios; track row) {
         <tr>
           <td>{{ compendium.inGameCurrencySymbol + (row.price | number:'1.0-0') }}</td>
           <td>{{ row.lvl0 }}</td>

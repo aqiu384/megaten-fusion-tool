@@ -5,12 +5,12 @@ import { GameCurrency } from '../../compendium/constants';
 type NumDict = { [name: string]: number };
 
 function dsumPrice(stats: number[], lvl: number) {
-  const statTotal = stats.slice(2, 8).reduce((acc, i) => acc + i, 0);
+  const statTotal = stats.slice(stats.length - 6).reduce((acc, i) => acc + i, 0);
   return 10 * statTotal * Math.floor(lvl / 10 + 1);
 }
 
 function dsshPrice(stats: number[], race: string) {
-  const statTotal = stats.slice(2, 8).reduce((acc, i) => acc + i, -7);
+  const statTotal = stats.slice(stats.length - 6).reduce((acc, i) => acc + i, -7);
   const a = Math.floor(statTotal / 10) + 1;
   const b = statTotal % 10;
   const price = b*a*(a+1)/2 + (10-b)*(a-1)*a/2 + a*2 + (b<8?0:1);
