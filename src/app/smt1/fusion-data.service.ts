@@ -5,6 +5,7 @@ import { FusionChart } from './models/fusion-chart';
 import { SpeciesFusionChart } from './models/species-fusion-chart';
 import { CompendiumConfig } from './models';
 
+import { ConfigurableFusionDataService } from '../compendium/bases/configurable-fusion-data.service';
 import { FusionTrioService as IFusionTrioService, SquareChart } from '../compendium/models';
 import { NormalFusionCalculator } from '../compendium/models/normal-fusion-calculator';
 import { TripleFusionCalculator } from '../compendium/models/triple-fusion-calculator';
@@ -39,26 +40,30 @@ import { FusionSettings } from '../compendium/models/fusion-settings';
 export const COMPENDIUM_CONFIG = new InjectionToken<CompendiumConfig>('compendium.config');
 
 @Injectable()
-export class FusionDataService implements IFusionTrioService {
+export class FusionDataService extends ConfigurableFusionDataService<Compendium, FusionChart> implements IFusionTrioService {
   fusionCalculator = SMT_NORMAL_FUSION_CALCULATOR;
   fissionCalculator = SMT_NORMAL_FISSION_CALCULATOR;
   triFusionCalculator = new TripleFusionCalculator([fuseN1WithDiffRace, fuseT1WithDiffRace], []);
   triFissionCalculator = new TripleFusionCalculator([splitTripleDR], []);
-  lang = 'en';
-
   compConfig: CompendiumConfig;
   appName: string;
-  fusionSettings$: Signal<FusionSettings>;
+  lang = 'en';
 
-  compendium$: Signal<Compendium>;
-  fusionChart$: Signal<FusionChart>
   squareChart$: Signal<SquareChart>;
 
   constructor(@Inject(COMPENDIUM_CONFIG) compConfig: CompendiumConfig) {
+    const fusionSettings = new FusionSettings(compConfig.demonUnlocks, []);
+
+    super(
+      new Compendium(compConfig, fusionSettings.demonToggles),
+      new FusionChart(compConfig),
+      fusionSettings,
+      compConfig.settingsKey,
+      compConfig.settingsVersion
+    );
+
     this.compConfig = compConfig;
     this.appName = compConfig.appTitle + ' Fusion Calculator';
-
-    this.compendium$ = signal(new Compendium(compConfig)).asReadonly();
 
     const normalChart = new FusionChart(compConfig);
     let doubleChart, tripleChart;
@@ -71,7 +76,6 @@ export class FusionDataService implements IFusionTrioService {
       tripleChart = new FusionChart(compConfig, true);
     }
 
-    this.fusionChart$ = signal(new FusionChart(compConfig)).asReadonly();
     this.squareChart$ = signal({ 
       normalChart: doubleChart,
       tripleChart,
@@ -114,6 +118,4 @@ export class FusionDataService implements IFusionTrioService {
       this.fusionCalculator= new NormalFusionCalculator([ fuseMajinByRank ], [ ]);
     }
   }
-
-  updateFusionSettings(dlcDemons: { [name: string]: boolean }) { return {}; }
 }

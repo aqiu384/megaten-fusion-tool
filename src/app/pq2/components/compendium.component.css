@@ -192,6 +192,17 @@
 .pq div.inherit-icon.i4088 { background-image: var(--icon-elem-per-alm), var(--icon-elem-phy); }
 .pq div.inherit-icon.i4095 { background-image: var(--icon-elem-per-alm), var(--icon-elem-per-alm); }
 
+.pq div.element-icon.fip,
+.pq div.element-icon.icp,
+.pq div.element-icon.elp,
+.pq div.element-icon.wip,
+.pq div.element-icon.alp { background-size: 15px, 20px; background-position: calc(50% - 5px) calc(50% - 5px), center; }
+.pq div.element-icon.fip { background-image: var(--icon-elem-phy), var(--icon-elem-fir); }
+.pq div.element-icon.icp { background-image: var(--icon-elem-phy), var(--icon-elem-ice); }
+.pq div.element-icon.elp { background-image: var(--icon-elem-phy), var(--icon-elem-ele); }
+.pq div.element-icon.wip { background-image: var(--icon-elem-phy), var(--icon-elem-win); }
+.pq div.element-icon.alp { background-image: var(--icon-elem-phy), var(--icon-elem-per-alm); }
+
 .pq th.title, .pq th.nav.active, .pq th.nav.active a {
   color: black;
   background-color: #AA1CA9;

@@ -20,8 +20,7 @@ function computePrice(base: Demon, decoded: DecodedDemon): number {
 }
 
 function createCompConfig(): CompendiumConfigSet {
-  const resistElems = COMP_CONFIG_JSON.resistElems;
-  const skillElems = resistElems.concat(COMP_CONFIG_JSON.skillElems);
+  const skillElems = COMP_CONFIG_JSON.resistElems.concat(COMP_CONFIG_JSON.skillElems);
   const costTypes = [1 << 10, (5 << 10) - 1000, (15 << 10) - 2000];
   const races = [];
   const skillData = {};
@@ -85,7 +84,7 @@ function createCompConfig(): CompendiumConfigSet {
 
     demonData: [DEMON_DATA_JSON],
     baseStats: ['HP', 'MP'],
-    resistElems,
+    resistElems: COMP_CONFIG_JSON.resistElems.filter(e => !e.endsWith('p')),
     inheritTypes,
     inheritElems: COMP_CONFIG_JSON.inheritElems,
 

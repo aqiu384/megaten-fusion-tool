@@ -71,11 +71,15 @@ function createCompConfig(): CompendiumConfig {
     demonData: DEMON_DATA_JSON,
     skillData: SKILL_DATA_JSON,
     alignData: ALIGNMENT_JSON,
+    demonUnlocks: [],
     normalTable: FUSION_CHART_JSON,
     tripleTable: TRIPLE_CHART_JSON,
     elementTable: ELEMENT_CHART_JSON,
     mitamaTable: ELEMENT_CHART_JSON['pairs'],
-    specialRecipes: SPECIAL_RECIPES_JSON
+    specialRecipes: SPECIAL_RECIPES_JSON,
+
+    settingsKey: 'smt1-fusion-tool-settings',
+    settingsVersion: 2612251200,
   }
 }
 

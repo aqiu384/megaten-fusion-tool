@@ -1,4 +1,5 @@
 import { Demon as BaseDemon, Skill as BaseSkill } from '../compendium/models';
+import { DemonUnlock } from '../compendium/models/fusion-settings';
 
 export interface Demon extends BaseDemon {
   atks: number[];
@@ -37,6 +38,8 @@ export interface CompendiumConfig {
   demonData;
   skillData;
   alignData;
+  demonUnlocks: DemonUnlock[];
+
   normalTable;
   darkTable?;
   elementTable;
@@ -47,4 +50,7 @@ export interface CompendiumConfig {
   tripleMitamaTable?;
   specialRecipes?;
   darknessRecipes?;
+
+  settingsKey: string;
+  settingsVersion: number;
 }

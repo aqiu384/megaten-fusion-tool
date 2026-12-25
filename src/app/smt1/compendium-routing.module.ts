@@ -3,6 +3,7 @@ import { CompendiumComponent } from './components/compendium.component';
 import { DemonListContainerComponent } from './components/demon-list.component';
 import { SkillListContainerComponent } from './components/skill-list.component';
 import { FusionChartContainerComponent } from './components/fusion-chart.component';
+import { FusionSettingsContainerComponent } from './components/fusion-settings.component';
 import { DemonEntryContainerComponent } from './components/demon-entry.component';
 import { NesFissionTableComponent } from './components/nes-fission-table.component';
 import { NesFusionTableComponent } from './components/nes-fusion-table.component';
@@ -63,6 +64,10 @@ const compendiumRoutes: Routes = [
       {
         path: 'skills',
         component: SkillListContainerComponent
+      },
+      {
+        path: 'settings',
+        component: FusionSettingsContainerComponent
       }
     ]
   },

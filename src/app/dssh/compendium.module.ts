@@ -10,6 +10,7 @@ import TRIPLE_CHART_JSON from './data/triple-chart.json';
 import ELEMENT_CHART_JSON from './data/element-chart.json';
 import SPECIAL_RECIPES_JSON from './data/special-recipes.json';
 import INHERIT_SKILLS_JSON from './data/inherit-skills.json';
+import DEMON_UNLOCKS_JSON from './data/demon-unlocks.json';
 
 function dsshAttacks(stats: number[], lvl: number, matkUps: number[]) {
     const [St, In, Ma, En, Ag, Lu] = stats.slice(4);
@@ -103,6 +104,7 @@ function createCompConfig(): CompendiumConfig {
 
   for (const [name, demon] of Object.entries(DEMON_DATA_JSON)) {
     demon.atks = dsshAttacks(demon.stats, Math.floor(demon.lvl), matkUps);
+    demon.skills = demon.skills.filter(s => s !== 'Mapper');
 
     switch (demon.race) {
       case 'Deity':
@@ -182,6 +184,7 @@ function createCompConfig(): CompendiumConfig {
     skillData: SKILL_DATA_JSON,
     alignData: { races: raceAligns },
     specialRecipes: SPECIAL_RECIPES_JSON,
+    demonUnlocks: DEMON_UNLOCKS_JSON,
 
     normalTable: FUSION_CHART_JSON,
     darkTable: DARK_CHART_JSON,
@@ -191,7 +194,10 @@ function createCompConfig(): CompendiumConfig {
     tripleTable: TRIPLE_CHART_JSON,
     tripleDarkTable: DARK_CHART_JSON,
     tripleElementTable: tripleElemChart,
-    tripleMitamaTable: ELEMENT_CHART_JSON['triples']
+    tripleMitamaTable: ELEMENT_CHART_JSON['triples'],
+
+    settingsKey: 'dssh-fusion-tool-settings',
+    settingsVersion: 2612251200,
   };
 }
 

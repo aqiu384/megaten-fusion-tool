@@ -21,7 +21,7 @@ import { PositionStickyDirective } from '../../shared/position-sticky.directive'
         </th>
         <td>{{ inGameCurrencySymbol +( trio.minPrice | number:'1.0-0' ) }}</td>
         <td>{{ trio.demon.race }}</td>
-        <td>{{ trio.demon.currLvl }}</td>
+        <td>{{ trio.demon.lvl }}</td>
         <td><a routerLink="{{ baseUrl }}/{{ trio.demon.name }}">{{ trio.demon.name }}</a></td>
         <td colspan="7" [style.color]="'#666'">{{ trio.fusions.length }} recipes hidden</td>
       </tr>
@@ -39,12 +39,12 @@ import { PositionStickyDirective } from '../../shared/position-sticky.directive'
         <tr>
           <td>{{ inGameCurrencySymbol + ( recipe.price | number:'1.0-0' ) }}</td>
           <td>{{ trio.demon.race }}</td>
-          <td>{{ trio.demon.currLvl }}</td>
+          <td>{{ trio.demon.lvl }}</td>
           <td><a routerLink="{{ baseUrl }}/{{ trio.demon.name }}">{{ trio.demon.name }}</a></td>
           @for (demon of [ recipe.d1, recipe.d2, recipe.d3 ]; track demon) {
             @if (trio.demon !== demon) {
               <td>{{ demon.race }}</td>
-              <td>{{ demon.currLvl }}</td>
+              <td>{{ demon.lvl }}</td>
               <td><a routerLink="{{ baseUrl }}/{{ demon.name }}">{{ demon.name }}</a></td>
             }
           }

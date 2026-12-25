@@ -92,13 +92,17 @@ function createCompConfig(): CompendiumConfig {
     demonData: DEMON_DATA_JSON,
     skillData: SKILL_DATA_JSON,
     alignData: { races: raceAligns },
+    demonUnlocks: [],
     normalTable: normalChart,
     darkTable: DARK_CHART_JSON,
     mitamaTable: ELEMENT_CHART_JSON['pairs'],
     tripleTable: tripleChart,
     elementTable: normalElemChart,
     tripleElementTable: tripleElemChart,
-    tripleMitamaTable: ELEMENT_CHART_JSON['triples']
+    tripleMitamaTable: ELEMENT_CHART_JSON['triples'],
+
+    settingsKey: 'smt1-fusion-tool-settings',
+    settingsVersion: 2612251200,
   };
 }
 

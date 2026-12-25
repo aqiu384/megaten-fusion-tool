@@ -153,6 +153,7 @@ function createCompConfig(): CompendiumConfig {
     skillData: SKILL_DATA_JSON,
     alignData: { races: raceAligns },
     specialRecipes: SPECIAL_RECIPES_JSON,
+    demonUnlocks: [],
 
     normalTable,
     darkTable: DARK_CHART_JSON,
@@ -162,7 +163,10 @@ function createCompConfig(): CompendiumConfig {
     tripleTable,
     tripleDarkTable: DARK_TRIPLE_CHART_JSON,
     tripleElementTable: tripleElemChart,
-    tripleMitamaTable: ELEMENT_CHART_JSON['triples']
+    tripleMitamaTable: ELEMENT_CHART_JSON['triples'],
+
+    settingsKey: 'smt1-fusion-tool-settings',
+    settingsVersion: 2612251200,
   };
 }
 

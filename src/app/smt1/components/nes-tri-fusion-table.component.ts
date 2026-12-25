@@ -11,7 +11,7 @@ import { FusionDataService } from '../fusion-data.service';
     @let currentDemon = currentDemon$();
     @let fusionTrios = fusionTrios$();
     <app-fusion-trio-table
-      [title]="'Result = Lvl ' + compendium.getDemon(currentDemon).currLvl + ' ' + currentDemon +  ' x Ingredient 2 x Ingredient 3'"
+      [title]="'Result = Lvl ' + compendium.getDemon(currentDemon).lvl + ' ' + currentDemon +  ' x Ingredient 2 x Ingredient 3'"
       [getNotes]="getNotes$()"
       [raceOrder]="chart.normalChart.raceOrder"
       [leftHeader]="'Result'"

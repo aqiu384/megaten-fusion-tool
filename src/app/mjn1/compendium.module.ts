@@ -62,9 +62,13 @@ function createCompConfig(): CompendiumConfig {
     demonData: demonData,
     skillData: skillData,
     alignData: { races: races.reduce((acc, r) => { acc[r] = 'nn'; return acc; }, {}) },
+    demonUnlocks: [],
     normalTable: FUSION_CHART_JSON,
     tripleTable: { races: ['DEITIES'], table: ['-'] },
-    elementTable: { elems: [], races: [], table: [] }
+    elementTable: { elems: [], races: [], table: [] },
+
+    settingsKey: 'smt1-fusion-tool-settings',
+    settingsVersion: 2612251200,
   };
 }
 

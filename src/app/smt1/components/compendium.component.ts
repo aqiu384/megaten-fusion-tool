@@ -8,7 +8,7 @@ import { CompendiumComponent as BaseCompendiumComponent } from '../../compendium
   template: `
     <app-demon-compendium
       [ngClass]="fusionDataService.compConfig.appCssClasses"
-      [hasSettings]="false">
+      [hasSettings]="fusionDataService.compConfig.appCssClasses.includes('dssh')">
     </app-demon-compendium>
   `,
   styleUrls: ['./compendium.component.css'],

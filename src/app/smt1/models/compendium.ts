@@ -1,6 +1,7 @@
 import { Demon, Skill, CompendiumConfig } from '../models';
 import { Compendium as ICompendium, NamePair, NameTrio } from '../../compendium/models';
 import { GameCurrency } from '../../compendium/constants';
+import { Toggles } from '../../compendium/models/fusion-settings';
 
 type NumDict = { [name: string]: number };
 
@@ -30,20 +31,19 @@ export class Compendium implements ICompendium {
   private _allDemons: Demon[];
   private _allSkills: Skill[];
 
-  compConfig: CompendiumConfig;
-
-  constructor(compConfig: CompendiumConfig) {
-    this.initImportedData(compConfig);
-    this.updateDerivedData(compConfig);
+  constructor(public compConfig: CompendiumConfig, demonToggles: Toggles) {
+    this.initImportedData();
+    this.updateDerivedData(demonToggles);
   }
 
-  initImportedData(compConfig: CompendiumConfig) {
+  initImportedData() {
     const demons: { [name: string]: Demon } = {};
     const skills: { [name: string]: Skill } = {};
     const specialRecipes: { [name: string]: string[] } = {};
     const pairRecipes: { [name: string]: NamePair[] } = {};
     const trioRecipes: { [name: string]: NameTrio[] } = {};
 
+    const compConfig = this.compConfig;
     const statLen = compConfig.baseStats.length;
     const resLen = compConfig.resistElems.length;
     const resistCodes: NumDict = {};
@@ -68,7 +68,7 @@ export class Compendium implements ICompendium {
         price,
         race:     json['race'],
         lvl:      json['lvl'],
-        currLvl:  json['lvl'],
+        currLvl:  100 * (99 - compConfig.raceOrder[json['race']]) + json['lvl'],
         fusion:   'normal',
         inherits: compConfig.inheritTypes.indexOf(json['inherit']) + 1,
         drop:     json['drop'] || '-',
@@ -79,6 +79,14 @@ export class Compendium implements ICompendium {
         skills,
         searchTags: [name, json['race']].join(',').toLocaleLowerCase()
       };
+    }
+
+    for (const unlockSet of compConfig.demonUnlocks) {
+      for (const [dnames, unlockCond] of Object.entries(unlockSet.conditions)) {
+        for (const dname of dnames.split(',')) {
+          demons[dname].prereq = unlockCond;
+        }
+      }
     }
 
     for (const [name, json] of Object.entries(compConfig.skillData)) {
@@ -138,10 +146,12 @@ export class Compendium implements ICompendium {
     this.trioRecipes = trioRecipes;
   }
 
-  updateDerivedData(compConfig: CompendiumConfig) {
+  updateDerivedData(demonToggles: Toggles) {
+    const demonEntries = Object.assign({}, this.demons);
     const inversions: { [race: string]: { [lvl: number]: string } } = {};
     const ingredients: { [race: string]: number[] } = {};
     const results: { [race: string]: number[] } = {};
+    const compConfig = this.compConfig;
 
     for (const race of compConfig.races) {
       inversions[race] = {};
@@ -196,7 +206,17 @@ export class Compendium implements ICompendium {
       results[race].sort((a, b) => a - b);
     }
 
-    this._allDemons = Object.values(this.demons);
+    for (const [name, included] of Object.entries(demonToggles)) {
+      if (!included) {
+        const { race, lvl } = this.demons[name];
+        delete demonEntries[name];
+
+        ingredients[race] = ingredients[race].filter(l => l !== lvl);
+        results[race] = results[race].filter(l => l !== lvl);
+      }
+    }
+
+    this._allDemons = Object.values(demonEntries);
     this._allSkills = Object.values(this.skills);
     this.invertedDemons = inversions;
     this.allIngredients = ingredients;
@@ -270,5 +290,7 @@ export class Compendium implements ICompendium {
     return this.elementDemons.indexOf(name) !== -1;
   }
 
-  updateFusionSettings(config: { [setting: string]: boolean; }) { }
+  updateFusionSettings(demonToggles: Toggles) {
+    this.updateDerivedData(demonToggles);
+  }
 }
